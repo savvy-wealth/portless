@@ -8,8 +8,8 @@
     "setup:python": "python3 -m venv .venv && .venv/bin/pip install -r requirements.txt"
   },
   "devDependencies": {
-    "@angular/build": "^21.1.4",
-    "@angular/cli": "^21.1.4",
+    "@angular/build": "^21.2.34",
+    "@angular/cli": "^21.2.34",
     "@angular/common": "^21.1.5",
     "@angular/compiler": "^21.1.5",
     "@angular/core": "^21.1.5",

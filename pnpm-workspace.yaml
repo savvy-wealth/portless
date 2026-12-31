@@ -10,6 +10,10 @@ allowBuilds:
   node-liblzma: false
   sharp: false
 
+overrides:
+  # bash-tool still asks for zod 3, which has no release patched for CVE-2023-54404
+  "bash-tool>zod": ^4.6.6
+
 packages:
   - "packages/*"
   - "apps/*"

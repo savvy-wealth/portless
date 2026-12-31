@@ -11,9 +11,13 @@ describe("astro", () => {
   it("serves through the proxy", async () => {
     ctx = await startApp({
       name: "astro-test",
-      command: ["astro", "dev"],
+      // Astro 7 daemonizes "astro dev" when it detects an AI agent, which would
+      // detach it from portless. --ignore-lock keeps it in the foreground.
+      command: ["astro", "dev", "--ignore-lock"],
       cwd: fixtureDir("astro-app"),
       proxyPort: 19005,
+      // Astro 7 skips its dev request handler when VITEST is set.
+      env: { VITEST: "" },
     });
     const res = await fetch(ctx.proxyUrl);
     expect(res.status).toBe(200);
